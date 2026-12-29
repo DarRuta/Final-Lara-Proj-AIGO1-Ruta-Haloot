@@ -39,12 +39,8 @@
                                     <a href="{{ route('members.show', $member) }}" class="text-indigo-600">View</a>
                                     <a href="{{ route('members.edit', $member) }}" class="text-indigo-600 mx-2">Edit</a>
                                     @can('delete-records')
-                                        <form method="POST" action="{{ route('members.destroy', $member) }}" class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg">Delete</button>
-                                        </form>
-                                    @endcan
+    <button type="button" data-action="{{ route('members.destroy', $member) }}" class="delete-btn bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg">Delete</button>
+@endcan
                                 </td>
                             </tr>
                         @empty
@@ -60,3 +56,34 @@
         </div>
     </div>
 </x-app-layout>
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <p class="mb-4">Are you sure you want to delete this member?</p>
+
+            <form id="deleteForm" method="POST" class="flex justify-end gap-2">
+                @csrf
+                @method('DELETE')
+                <button type="button" id="cancelDelete" class="px-4 py-2 rounded-lg border">Cancel</button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    @push('scripts')
+        <script>
+            const modal = document.getElementById('deleteModal');
+
+            // Open the popup and remember which member to delete
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.getElementById('deleteForm').action = button.dataset.action;
+                    modal.classList.replace('hidden', 'flex');
+                });
+            });
+
+            // Close the popup without deleting
+            document.getElementById('cancelDelete').addEventListener('click', () => {
+                modal.classList.replace('flex', 'hidden');
+            });
+        </script>
+    @endpush
