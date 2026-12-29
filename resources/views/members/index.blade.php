@@ -39,8 +39,8 @@
                                     <a href="{{ route('members.show', $member) }}" class="text-indigo-600">View</a>
                                     <a href="{{ route('members.edit', $member) }}" class="text-indigo-600 mx-2">Edit</a>
                                     @can('delete-records')
-    <button type="button" data-action="{{ route('members.destroy', $member) }}" class="delete-btn bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg">Delete</button>
-@endcan
+                                        <button type="button" data-action="{{ route('members.destroy', $member) }}" class="delete-btn bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-lg">Delete</button>
+                                    @endcan
                                 </td>
                             </tr>
                         @empty
@@ -55,7 +55,7 @@
             <div class="mt-4">{{ $members->links() }}</div>
         </div>
     </div>
-</x-app-layout>
+
     <div id="deleteModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50">
         <div class="bg-white rounded-xl shadow-lg p-6">
             <p class="mb-4">Are you sure you want to delete this member?</p>
@@ -86,7 +86,7 @@
                 modal.classList.replace('flex', 'hidden');
             });
 
-                        // Live search: submit 400ms after the last keystroke
+            // Live search: submit 400ms after the last keystroke
             const search = document.getElementById('search');
             let timer;
 
@@ -99,8 +99,7 @@
             if (search.value) {
                 search.focus();
                 search.setSelectionRange(search.value.length, search.value.length);
-            } 
+            }
         </script>
-        
     @endpush
-    </x-app-layout>
+</x-app-layout>
