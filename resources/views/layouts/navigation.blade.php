@@ -16,7 +16,7 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 <x-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">{{ __('Members') }}</x-nav-link>
-                    <x-nav-link href="#" :active="false">{{ __('Attendance') }}</x-nav-link>
+                    <x-nav-link :href="route('attendances.index')" :active="request()->routeIs('attendances.*')">{{ __('Attendance') }}</x-nav-link>
                 </div>
             </div>
 
@@ -73,7 +73,7 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('members.index')" :active="request()->routeIs('members.*')">{{ __('Members') }}</x-responsive-nav-link>
-            <x-responsive-nav-link href="#" :active="false">{{ __('Attendance') }}</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('attendances.index')" :active="request()->routeIs('attendances.*')">{{ __('Attendance') }}</x-responsive-nav-link>
         </div>
 
         <!-- Responsive Settings Options -->
