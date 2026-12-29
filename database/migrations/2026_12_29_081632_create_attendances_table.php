@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('member_id')->constrained()->cascadeOnDelete();
+            $table->string('event_name');
+            $table->date('event_date');
+            $table->string('status')->default('Present');
+            $table->text('remarks')->nullable();
             $table->timestamps();
         });
     }
