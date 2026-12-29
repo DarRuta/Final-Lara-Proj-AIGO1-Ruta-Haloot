@@ -59,6 +59,8 @@ class MemberController extends Controller
 
     public function destroy(Member $member)
     {
+          Gate::authorize('delete-records');
+
         $member->delete();
 
         return redirect()->route('members.index')->with('success', 'Member deleted successfully.');
