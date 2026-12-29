@@ -60,4 +60,51 @@
             <div class="mt-4">{{ $attendances->links() }}</div>
         </div>
     </div>
+
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50">
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <p class="mb-4">Are you sure you want to delete this attendance record?</p>
+
+            <form id="deleteForm" method="POST" class="flex justify-end gap-2">
+                @csrf
+                @method('DELETE')
+                <button type="button" id="cancelDelete" class="px-4 py-2 rounded-lg border">Cancel</button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    @push('scripts')
+        <script>
+            const modal = document.getElementById('deleteModal');
+
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.getElementById('deleteForm').action = button.dataset.action;
+                    modal.classList.replace('hidden', 'flex');
+                });
+            });
+
+            document.getElementById('cancelDelete').addEventListener('click', () => {
+                modal.classList.replace('flex', 'hidden');
+            });
+
+            const search = document.getElementById('search');
+            let timer;
+
+            search.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => search.form.submit(), 400);
+            });
+
+            if (search.value) {
+                search.focus();
+                search.setSelectionRange(search.value.length, search.value.length);
+            }
+
+            document.getElementById('statusFilter').addEventListener('change', event => {
+                event.target.form.submit();
+            });
+        </script>
+    @endpush
 </x-app-layout>
