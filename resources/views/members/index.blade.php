@@ -85,5 +85,22 @@
             document.getElementById('cancelDelete').addEventListener('click', () => {
                 modal.classList.replace('flex', 'hidden');
             });
+
+                        // Live search: submit 400ms after the last keystroke
+            const search = document.getElementById('search');
+            let timer;
+
+            search.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(() => search.form.submit(), 400);
+            });
+
+            // After the reload, put the cursor back at the end of the text
+            if (search.value) {
+                search.focus();
+                search.setSelectionRange(search.value.length, search.value.length);
+            } 
         </script>
+        
     @endpush
+    </x-app-layout>
